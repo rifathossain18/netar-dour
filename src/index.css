@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  color-scheme: dark;
+}
+
+.font-display-bn {
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.6);
+}
+
+@keyframes trafficWarnPulse {
+  0%, 100% {
+    opacity: 0.92;
+    box-shadow: inset 0 0 42px rgba(244, 63, 94, 0.55);
+  }
+  50% {
+    opacity: 0.42;
+    box-shadow: inset 0 0 18px rgba(245, 158, 11, 0.35);
+  }
+}
+
+.traffic-warn-border {
+  animation: trafficWarnPulse 0.62s ease-in-out infinite;
+}
+
+@keyframes speedBoostStreaks {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.035);
+  }
+}
+
+.speed-boost-lines {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(52, 211, 153, 0.24) 0deg 1.4deg,
+    transparent 1.4deg 8.5deg,
+    rgba(56, 189, 248, 0.2) 8.5deg 9.8deg,
+    transparent 9.8deg 18deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.92) 86%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.92) 86%);
+  animation: speedBoostStreaks 0.36s linear infinite;
+}
+
+@keyframes comboHeatGlow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(249, 115, 22, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(244, 63, 94, 0.72);
+  }
+}
+
+.combo-heat-glow {
+  animation: comboHeatGlow 0.55s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speed-boost-lines,
+  .traffic-warn-border,
+  .combo-heat-glow {
+    animation: none;
+  }
+}
+
